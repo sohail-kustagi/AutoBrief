@@ -1,0 +1,25 @@
+{
+  "id": "markets-futures-daily",
+  "name": "Daily Markets & Futures Brief",
+  "description": "Navigate public markets and futures overview portals, filter key indices/commodities, and extract structured quotes with source URLs.",
+  "schedule_cron": "0 7 * * 1-5",
+  "approval_required": false,
+  "targets": [
+    {
+      "name": "Yahoo Finance Commodities & Futures",
+      "url": "https://finance.yahoo.com/markets/commodities/",
+      "filters": {
+        "symbols": ["GC=F", "CL=F", "ES=F", "NQ=F"]
+      },
+      "secret_ref": null
+    }
+  ],
+  "extraction_schema": {
+    "fields": ["symbol", "name", "price", "change", "change_pct", "source_url"]
+  },
+  "delivery": {
+    "channel": "acs-email",
+    "include_visual_proof": true,
+    "diff_against_baseline": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "portal-b-supervised-prefill",
+  "name": "Portal B Supervised Briefing Pre-fill",
+  "description": "Controlled target portal workflow to validate Key Vault server-side secret injection, Live View / Take Control, and Foundry Toolbox approval gates.",
+  "schedule_cron": "30 7 * * 1-5",
+  "approval_required": true,
+  "targets": [
+    {
+      "name": "AutoBrief Briefing Dashboard (Portal B)",
+      "url": "https://PORTAL_B_STATIC_WEB_APP_URL/prefill",
+      "filters": {
+        "mode": "supervised-draft"
+      },
+      "secret_ref": "kv://autobrief-kv/portal-b-service-credentials"
+    }
+  ],
+  "extraction_schema": {
+    "fields": ["submission_status", "draft_id", "prefilled_sections", "source_url"]
+  },
+  "delivery": {
+    "channel": "acs-email",
+    "include_visual_proof": true,
+    "diff_against_baseline": false
+  }
+}

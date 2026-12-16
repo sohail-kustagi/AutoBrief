@@ -1,0 +1,25 @@
+# Python
+.venv/
+**/.venv/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Web
+node_modules/
+.vite/
+
+# Azure local state & secrets (never commit credentials)
+.azure/
+local.settings.json
+*.pfx
+*.pem
+*.key
+
+# OS / Editor / Logs
+.DS_Store
+*.log
