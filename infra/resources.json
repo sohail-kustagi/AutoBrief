@@ -1,0 +1,61 @@
+{
+  "subscriptionId": "2d2d77f2-c699-40d5-b404-94b5a2e42f8f",
+  "resourceGroup": "rg-autobrief-study",
+  "primaryRegion": "eastus",
+  "resources": {
+    "foundryAccount": {
+      "name": "foundry-autobrief-sk",
+      "location": "eastus",
+      "principalId": "6ba6a69e-0e9a-49b7-b3ca-6d98223193e7"
+    },
+    "foundryProject": {
+      "name": "autobrief-proj",
+      "location": "eastus",
+      "endpoint": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj",
+      "principalId": "8f7b9114-7475-48c5-b85b-70fdb0100d22"
+    },
+    "playwrightWorkspace": {
+      "name": "pw-autobrief-study",
+      "location": "eastus",
+      "dataplaneUri": "https://eastus.api.playwright.microsoft.com/playwrightworkspaces/dd58e141-3345-458d-a1ec-925fdaebf37a",
+      "localAuth": "Disabled",
+      "regionalAffinity": "Enabled",
+      "principalId": "7df6f3fe-3d20-4e4d-b9f4-385a82f6aa75"
+    },
+    "storageAccount": {
+      "name": "pwstrgrgautobriefstuad84",
+      "location": "eastus",
+      "blobEndpoint": "https://pwstrgrgautobriefstuad84.blob.core.windows.net/",
+      "containers": ["playwright-artifacts"]
+    },
+    "keyVault": {
+      "name": "kv-autobrief-sk84",
+      "location": "eastus",
+      "vaultUri": "https://kv-autobrief-sk84.vault.azure.net/",
+      "enableRbacAuthorization": true
+    },
+    "cosmosDb": {
+      "name": "cosmos-autobrief-sk85",
+      "location": "eastus2",
+      "mode": "Serverless",
+      "documentEndpoint": "https://cosmos-autobrief-sk85.documents.azure.com:443/",
+      "database": "autobrief",
+      "containers": [
+        { "name": "playbooks", "partitionKey": "/id" },
+        { "name": "profiles", "partitionKey": "/userId" },
+        { "name": "runs", "partitionKey": "/playbookId" }
+      ]
+    },
+    "logAnalyticsWorkspace": {
+      "name": "law-autobrief-study",
+      "location": "eastus",
+      "resourceId": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/Microsoft.OperationalInsights/workspaces/law-autobrief-study"
+    },
+    "applicationInsights": {
+      "name": "appi-autobrief",
+      "location": "eastus",
+      "appId": "e2071d20-9de9-412a-8339-7f6f60643723",
+      "resourceId": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/microsoft.insights/components/appi-autobrief"
+    }
+  }
+}

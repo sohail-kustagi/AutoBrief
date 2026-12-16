@@ -12,8 +12,8 @@
 - [x] Agent Python environment (`uv` + Python 3.12.3), schemas, DeepInfra client, and unit tests passing (`4 passed in 0.89s`)
 - [x] Connected GitHub remote (`https://github.com/sohail-kustagi/AutoBrief.git`) and pushed initial Phase 1 commit to `main`
 
-## Cloud Auth & Provisioning (Interactive User Input Required)
-- [ ] Pending user auth/config: `az login` & `azd auth login`
-- [ ] Pending user auth/config: Azure subscription & region selection (verifying Hosted Agents, Toolboxes, Routines, Playwright Workspaces support)
-- [ ] Pending user auth/config: Cloud provisioning (`azd provision`) & Entra ID RBAC wiring
-- [ ] Pending user auth/config: DeepInfra API key configured in Key Vault / env & live smoke test passed
+## Cloud Auth, Provisioning & RBAC Wiring
+- [x] `az login` & `azd auth login` completed (`Azure subscription 1`: `2d2d77f2-c699-40d5-b404-94b5a2e42f8f`)
+- [x] Core region & resources provisioned: `rg-autobrief-study` (`eastus`), `pw-autobrief-study` + `pwstrgrgautobriefstuad84` (`playwright-artifacts` container), `foundry-autobrief-sk` / `autobrief-proj`, `kv-autobrief-sk84`, `law-autobrief-study`, `appi-autobrief`, and `cosmos-autobrief-sk85` (`eastus2` Serverless, DB `autobrief` with `playbooks`, `profiles`, `runs`)
+- [x] Keyless Entra ID RBAC wired across Playwright, Blob Storage, Key Vault, and Cosmos DB SQL data plane (`Microsoft.ContainerRegistry` provider also registered)
+- [ ] Pending user secret input: Store `deepinfra-api-key` in `kv-autobrief-sk84` and run live DeepInfra smoke test
