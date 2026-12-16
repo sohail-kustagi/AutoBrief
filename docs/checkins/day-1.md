@@ -3,7 +3,7 @@
 **Date:** 2026-12-16
 **Session Recall:** `session_recall/2026-12-16_19-49-03/`
 **Phase:** Phase 1 — Initialization, Tooling & Cloud Foundation
-**Status:** Cloud Foundation & RBAC Complete; Pending User `DEEPINFRA_API_KEY` Smoke Test
+**Status:** Complete (Phase 1 Local + Cloud Foundation + Key Vault + DeepInfra Smoke Test Verified)
 
 ---
 
@@ -24,6 +24,7 @@
   - `cosmos-autobrief-sk85` (`eastus2`, Serverless, database `autobrief`, containers `playbooks` `/id`, `profiles` `/userId`, `runs` `/playbookId`)
   - `Microsoft.ContainerRegistry` resource provider registered (`Registered`).
 - **Keyless Entra ID RBAC:** Wired least-privilege RBAC across Playwright (`Owner` for user, `Contributor` for Foundry Account & Project MIs), Blob Storage (`Storage Blob Data Contributor` for Playwright MI, User, Foundry Account & Project MIs), Key Vault (`Secrets Officer` for User, `Secrets User` for Foundry Account & Project MIs), and Cosmos DB SQL data plane (`Cosmos DB Built-in Data Contributor` for User, Foundry Account & Project MIs).
+- **DeepInfra Key Vault & Live Smoke Test:** Stored `deepinfra-api-key` in `kv-autobrief-sk84` (`https://kv-autobrief-sk84.vault.azure.net/secrets/deepinfra-api-key/b349e39e74fb485599e2d7ad1859fb37`) and verified end-to-end Key Vault RBAC retrieval + live OpenAI-compatible inference against `https://api.deepinfra.com/v1/openai`.
 
 ## 2. Live Evidence (Screenshots / Traces / Outputs)
 - **Unit Tests (`cd agent && .venv/bin/pytest -v`):**
@@ -35,18 +36,21 @@
 - **Verified Azure Resource Inventory (`az resource list -g rg-autobrief-study`):**
   - `pwstrgrgautobriefstuad84` (`eastus`), `pw-autobrief-study` (`eastus`), `foundry-autobrief-sk` (`eastus`), `foundry-autobrief-sk/autobrief-proj` (`eastus`), `kv-autobrief-sk84` (`eastus`), `law-autobrief-study` (`eastus`), `appi-autobrief` (`eastus`), `cosmos-autobrief-sk85` (`eastus2`).
 - **Non-secret infrastructure catalog:** Saved in [infra/resources.json](../../infra/resources.json) and documented in [infra/README.md](../../infra/README.md).
+- **Live DeepInfra Smoke Test (`scripts/test_deepinfra.py` via Key Vault RBAC):**
+  - `{"status": "ok", "base_url": "https://api.deepinfra.com/v1/openai", "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo", "reply": "OK", "latency_ms": 1061.34}`
 
 ## 3. Telemetry & Metrics
 - **Local CLI Installation:** 3 missing CLIs (`az`, `azd`, `func`) installed user-locally without `sudo`.
 - **Unit Test Pass Rate:** 4/4 (100%) in 0.89s.
 - **Azure Provisioning:** 8 core resources provisioned cleanly; 10 ARM role assignments + 3 Cosmos SQL role assignments verified.
+- **DeepInfra Live Latency:** `1061.34 ms` (`meta-llama/Llama-3.3-70B-Instruct-Turbo`).
 
 ## 4. Blockers & Research Study Observations
 - **Cosmos DB `eastus` Capacity Restriction:** `az cosmosdb create` in `eastus` failed with `ServiceUnavailable` ("currently experiencing high demand in East US region") and left a failed ARM stub (`cosmos-autobrief-sk84`). Resolved by deleting the failed stub and provisioning `cosmos-autobrief-sk85` (Serverless) in `eastus2`, which is accessed over HTTPS and requires no co-location with Foundry/Playwright.
 - **No `sudo` & Python Path Observation:** On this Ubuntu host, `sudo` required a password and `venv-ardupilot` sat ahead of `/usr/bin` in `PATH`, resolved via a dedicated `~/.local/bin/az` wrapper and `uv pip --prerelease=allow`.
 - **Git SHA-256 Remote:** GitHub repo `sohail-kustagi/AutoBrief.git` uses `object-format=sha256`, matched locally via `git init --object-format=sha256`.
-- **Pending User Action:** Store `deepinfra-api-key` in `kv-autobrief-sk84` and run the live DeepInfra smoke test.
+- **Remaining Day 1 Blockers:** None — Phase 1 is 100% complete.
 
-## 5. Next Day Plan (Day 1 Smoke Test -> Day 2)
-1. Store `deepinfra-api-key` in `kv-autobrief-sk84` and run `agent/scripts/test_deepinfra.py`.
-2. Proceed to Phase 2: Wire the Python Microsoft Agent Framework Hosted Agent to the Foundry Toolbox MCP endpoint + Browser Automation Tool (BAT) + `pw-autobrief-study`, and execute initial live extractions with recordings saved to `pwstrgrgautobriefstuad84/playwright-artifacts`.
+## 5. Next Day Plan (Day 2)
+1. Wire the Python Microsoft Agent Framework Hosted Agent to the Foundry Toolbox MCP endpoint + Browser Automation Tool (BAT) + `pw-autobrief-study`.
+2. Execute initial live cloud browser extractions with session recordings and screenshots saved to `pwstrgrgautobriefstuad84/playwright-artifacts` and traces visible in Foundry Replay & Application Insights (`appi-autobrief`).

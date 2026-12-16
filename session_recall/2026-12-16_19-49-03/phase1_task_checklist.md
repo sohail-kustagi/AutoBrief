@@ -16,4 +16,4 @@
 - [x] `az login` & `azd auth login` completed (`Azure subscription 1`: `2d2d77f2-c699-40d5-b404-94b5a2e42f8f`)
 - [x] Core region & resources provisioned: `rg-autobrief-study` (`eastus`), `pw-autobrief-study` + `pwstrgrgautobriefstuad84` (`playwright-artifacts` container), `foundry-autobrief-sk` / `autobrief-proj`, `kv-autobrief-sk84`, `law-autobrief-study`, `appi-autobrief`, and `cosmos-autobrief-sk85` (`eastus2` Serverless, DB `autobrief` with `playbooks`, `profiles`, `runs`)
 - [x] Keyless Entra ID RBAC wired across Playwright, Blob Storage, Key Vault, and Cosmos DB SQL data plane (`Microsoft.ContainerRegistry` provider also registered)
-- [ ] Pending user secret input: Store `deepinfra-api-key` in `kv-autobrief-sk84` and run live DeepInfra smoke test
+- [x] DeepInfra API key stored in `kv-autobrief-sk84` (`deepinfra-api-key`) & live smoke test passed (`meta-llama/Llama-3.3-70B-Instruct-Turbo`, `1061.34 ms`)
