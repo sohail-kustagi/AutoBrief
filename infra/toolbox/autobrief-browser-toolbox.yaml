@@ -1,0 +1,10 @@
+name: autobrief-browser
+description: AutoBrief governed Browser Automation Tool (BAT) backed by Azure Playwright Workspaces
+tools:
+  - type: browser_automation
+    browser_automation:
+      connection:
+        project_connection_id: /subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/Microsoft.CognitiveServices/accounts/foundry-autobrief-sk/projects/autobrief-proj/connections/pw-autobrief-conn
+metadata:
+  project: autobrief
+  study_phase: day3

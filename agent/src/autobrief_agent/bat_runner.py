@@ -1,0 +1,221 @@
+"""DeepInfra + Foundry Toolbox BAT agent runner for live browser workflows."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from typing import Any
+
+from openai import AsyncOpenAI
+from pydantic import BaseModel, Field
+
+from autobrief_agent.config import AgentSettings
+from autobrief_agent.toolbox_mcp import MCPToolCallRecord, MCPToolSpec, ToolboxSession
+
+SYSTEM_PROMPT = """You are AutoBrief BAT Explorer, a browser automation agent using Microsoft Foundry's Browser Automation Tool (BAT) via Foundry Toolbox.
+
+Rules:
+1. Always start by calling the create_browser_session tool once.
+2. Reuse the returned browserSessionId across all subsequent browser tool calls.
+3. Prefer browser_snapshot (accessibility tree) over screenshots for reading page structure, links, and interactive element refs.
+4. Close the browser session via close_browser_session when finished unless told to keep it open.
+5. Never invent prices, dates, URLs, or facts not directly observed in tool outputs.
+6. Return your final answer as clean JSON matching the user's requested fields, plus a brief status note.
+"""
+
+SECRET_REDACT_PATTERNS = [
+    re.compile(r"(Bearer\s+)[A-Za-z0-9\-._~+/]+=*", re.IGNORECASE),
+]
+
+
+def redact_text(value: str) -> str:
+    """Redact bearer tokens before writing trace summaries to disk."""
+    out = value
+    for pattern in SECRET_REDACT_PATTERNS:
+        out = pattern.sub(r"\1[REDACTED]", out)
+    return out
+
+
+class BATRunResult(BaseModel):
+    """Structured execution report and telemetry for a BAT-via-Toolbox run."""
+
+    task: str
+    model: str
+    toolbox_url: str
+    status: str
+    final_output: str
+    browser_session_id: str | None = None
+    live_view_url: str | None = None
+    discovered_tools: list[str] = Field(default_factory=list)
+    tool_calls: list[dict[str, Any]] = Field(default_factory=list)
+    llm_calls: int = 0
+    total_llm_latency_ms: float = 0.0
+    total_mcp_latency_ms: float = 0.0
+    total_duration_ms: float = 0.0
+
+
+class BATAgentRunner:
+    """Runs multi-step browser tasks by bridging DeepInfra tool-calling with Foundry Toolbox MCP."""
+
+    def __init__(
+        self,
+        settings: AgentSettings,
+        async_openai: AsyncOpenAI | None = None,
+        max_steps: int = 12,
+        max_tool_output_chars: int = 12000,
+    ) -> None:
+        self.settings = settings
+        self.max_steps = max_steps
+        self.max_tool_output_chars = max_tool_output_chars
+        self._client = async_openai
+
+    def _get_client(self) -> AsyncOpenAI:
+        if self._client is not None:
+            return self._client
+        if not self.settings.deepinfra_api_key:
+            raise ValueError("DEEPINFRA_API_KEY must be resolved before running BATAgentRunner.")
+        self._client = AsyncOpenAI(
+            api_key=self.settings.deepinfra_api_key,
+            base_url=self.settings.deepinfra_base_url,
+        )
+        return self._client
+
+    async def run_task(
+        self,
+        session: ToolboxSession | Any,
+        task: str,
+        toolbox_url: str = "",
+        keep_session_open: bool = False,
+    ) -> BATRunResult:
+        """Execute a browser automation task against an active Toolbox MCP session."""
+        run_start = time.perf_counter()
+        tools: list[MCPToolSpec] = await session.list_tools()
+        openai_tools = [t.to_openai_tool() for t in tools]
+
+        messages: list[dict[str, Any]] = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": task},
+        ]
+
+        client = self._get_client()
+        tool_records: list[MCPToolCallRecord] = []
+        browser_session_id: str | None = None
+        live_view_url: str | None = None
+        llm_calls = 0
+        total_llm_ms = 0.0
+        final_output = ""
+        status = "max_steps_reached"
+        closed_by_agent = False
+
+        for _ in range(self.max_steps):
+            llm_start = time.perf_counter()
+            response = await client.chat.completions.create(
+                model=self.settings.deepinfra_model,
+                messages=messages,
+                tools=openai_tools,
+                tool_choice="auto",
+                temperature=0.1,
+            )
+            total_llm_ms += (time.perf_counter() - llm_start) * 1000
+            llm_calls += 1
+
+            msg = response.choices[0].message
+            tool_calls = getattr(msg, "tool_calls", None) or []
+
+            if not tool_calls:
+                final_output = (msg.content or "").strip()
+                status = "completed"
+                break
+
+            assistant_entry: dict[str, Any] = {
+                "role": "assistant",
+                "content": msg.content or "",
+                "tool_calls": [
+                    {
+                        "id": tc.id,
+                        "type": "function",
+                        "function": {
+                            "name": tc.function.name,
+                            "arguments": tc.function.arguments,
+                        },
+                    }
+                    for tc in tool_calls
+                ],
+            }
+            messages.append(assistant_entry)
+
+            for tc in tool_calls:
+                fn_name = tc.function.name
+                try:
+                    args = json.loads(tc.function.arguments or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+
+                output_text, record = await session.call_tool(fn_name, args)
+                tool_records.append(record)
+
+                if record.live_view_url:
+                    live_view_url = record.live_view_url
+                if fn_name.endswith("create_browser_session") and not record.is_error:
+                    try:
+                        parsed = json.loads(output_text)
+                        if isinstance(parsed, dict) and parsed.get("browserSessionId"):
+                            browser_session_id = str(parsed["browserSessionId"])
+                    except json.JSONDecodeError:
+                        pass
+                if fn_name.endswith("close_browser_session") and not record.is_error:
+                    closed_by_agent = True
+
+                if len(output_text) > self.max_tool_output_chars:
+                    output_text = (
+                        output_text[: self.max_tool_output_chars]
+                        + "\n...[truncated snapshot for context window]..."
+                    )
+
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": tc.id,
+                        "content": output_text,
+                    }
+                )
+
+        if browser_session_id and not keep_session_open and not closed_by_agent:
+            close_tool = next(
+                (t.name for t in tools if t.name.endswith("close_browser_session")),
+                None,
+            )
+            if close_tool:
+                _, close_rec = await session.call_tool(
+                    close_tool, {"browserSessionId": browser_session_id}
+                )
+                tool_records.append(close_rec)
+
+        total_duration_ms = round((time.perf_counter() - run_start) * 1000, 2)
+        total_mcp_ms = round(sum(r.latency_ms for r in tool_records), 2)
+
+        return BATRunResult(
+            task=task,
+            model=self.settings.deepinfra_model,
+            toolbox_url=toolbox_url,
+            status=status,
+            final_output=redact_text(final_output),
+            browser_session_id=browser_session_id,
+            live_view_url=live_view_url,
+            discovered_tools=[t.name for t in tools],
+            tool_calls=[
+                {
+                    "tool_name": r.tool_name,
+                    "arguments": r.arguments,
+                    "latency_ms": r.latency_ms,
+                    "is_error": r.is_error,
+                    "output_preview": redact_text(r.output_preview),
+                }
+                for r in tool_records
+            ],
+            llm_calls=llm_calls,
+            total_llm_latency_ms=round(total_llm_ms, 2),
+            total_mcp_latency_ms=total_mcp_ms,
+            total_duration_ms=total_duration_ms,
+        )
