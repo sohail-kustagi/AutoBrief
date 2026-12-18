@@ -4,9 +4,15 @@ import asyncio
 import json
 from types import SimpleNamespace
 
-from autobrief_agent.bat_runner import BATAgentRunner, redact_text
+from autobrief_agent.bat_runner import BATAgentRunner, redact_text, truncate_tool_output
 from autobrief_agent.config import AgentSettings
-from autobrief_agent.toolbox_mcp import MCPToolSpec, ToolboxSession, scrub_live_view_url
+from autobrief_agent.toolbox_mcp import (
+    FoundryToolboxMCPClient,
+    MCPToolSpec,
+    ToolboxSession,
+    scrub_live_view_url,
+    scrub_session_urls,
+)
 
 
 class FakeMCPSession:
@@ -176,3 +182,202 @@ def test_bat_runner_executes_mocked_multi_step_loop() -> None:
 
 def test_redact_text_strips_bearer_tokens() -> None:
     assert redact_text("Authorization: Bearer abc.123_xyz") == "Authorization: Bearer [REDACTED]"
+
+
+def test_scrub_session_urls_extracts_live_and_recording() -> None:
+    raw = json.dumps(
+        {
+            "browserSessionId": "s2",
+            "liveViewUrl": "https://live.example/#tok",
+            "recordingUrl": "https://rec.example/#rtok",
+        }
+    )
+    cleaned, live, rec = scrub_session_urls(raw)
+    assert live == "https://live.example/#tok"
+    assert rec == "https://rec.example/#rtok"
+    assert "liveViewUrl" not in cleaned
+    assert "recordingUrl" not in cleaned
+    assert json.loads(cleaned)["browserSessionId"] == "s2"
+
+
+def test_truncate_tool_output_keeps_head_and_tail() -> None:
+    text = "HEAD_" * 40 + "MIDDLE_" * 40 + "TAIL_" * 40
+    truncated = truncate_tool_output(text, 100)
+    assert truncated.startswith("HEAD_")
+    assert truncated.endswith("TAIL_")
+    assert "browser_find" in truncated
+
+
+def test_bat_runner_resumes_existing_session_and_tracks_errors() -> None:
+    class RecoveryFakeMCPSession(FakeMCPSession):
+        async def call_tool(self, name: str, arguments: dict):
+            self.calls.append((name, arguments))
+            if len(self.calls) == 1:
+                return SimpleNamespace(
+                    content=[SimpleNamespace(type="text", text="ToolTimeout: element not found")],
+                    is_error=True,
+                )
+            return SimpleNamespace(
+                content=[SimpleNamespace(type="text", text='{"ok": true, "title": "Recovered"}')],
+                is_error=False,
+            )
+
+    fake_mcp = RecoveryFakeMCPSession()
+    session = ToolboxSession(session=fake_mcp)
+
+    turn_responses = [
+        SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content="",
+                        tool_calls=[
+                            SimpleNamespace(
+                                id="call_1",
+                                function=SimpleNamespace(
+                                    name="pw-autobrief-conn___browser_navigate",
+                                    arguments='{"browserSessionId": "sess-existing", "url": "https://example.com"}',
+                                ),
+                            )
+                        ],
+                    )
+                )
+            ]
+        ),
+        SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content="",
+                        tool_calls=[
+                            SimpleNamespace(
+                                id="call_2",
+                                function=SimpleNamespace(
+                                    name="pw-autobrief-conn___browser_navigate",
+                                    arguments='{"browserSessionId": "sess-existing", "url": "https://example.com"}',
+                                ),
+                            )
+                        ],
+                    )
+                )
+            ]
+        ),
+        SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content='{"title": "Recovered"}',
+                        tool_calls=None,
+                    )
+                )
+            ]
+        ),
+    ]
+
+    class FakeCompletions:
+        def __init__(self) -> None:
+            self.idx = 0
+
+        async def create(self, **kwargs):
+            resp = turn_responses[self.idx]
+            self.idx += 1
+            return resp
+
+    fake_openai = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions()))
+    settings = AgentSettings(deepinfra_api_key="dummy", deepinfra_model="test-model")
+    runner = BATAgentRunner(settings=settings, async_openai=fake_openai, max_steps=6)
+
+    result = asyncio.run(
+        runner.run_task(
+            session=session,
+            task="Resume and inspect",
+            existing_session_id="sess-existing",
+        )
+    )
+    assert result.resumed_session is True
+    assert result.browser_session_id == "sess-existing"
+    assert result.error_count == 1
+    assert result.recovered_errors == 1
+    assert not any(c[0].endswith("create_browser_session") for c in fake_mcp.calls)
+    assert fake_mcp.calls[-1][0].endswith("close_browser_session")
+
+
+def test_bat_runner_invokes_on_live_view_url_and_captures_recording() -> None:
+    class RecFakeMCPSession(FakeMCPSession):
+        async def call_tool(self, name: str, arguments: dict):
+            self.calls.append((name, arguments))
+            if name.endswith("create_browser_session"):
+                payload = {
+                    "browserSessionId": "sess-999",
+                    "liveViewUrl": "https://live.example/#l999",
+                    "recordingUrl": "https://rec.example/#r999",
+                }
+                return SimpleNamespace(
+                    content=[SimpleNamespace(type="text", text=json.dumps(payload))],
+                    is_error=False,
+                )
+            return SimpleNamespace(
+                content=[SimpleNamespace(type="text", text='{"ok": true}')],
+                is_error=False,
+            )
+
+    fake_mcp = RecFakeMCPSession()
+    session = ToolboxSession(session=fake_mcp)
+    turn_responses = [
+        SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(
+                        content="",
+                        tool_calls=[
+                            SimpleNamespace(
+                                id="c1",
+                                function=SimpleNamespace(
+                                    name="pw-autobrief-conn___create_browser_session",
+                                    arguments="{}",
+                                ),
+                            )
+                        ],
+                    )
+                )
+            ]
+        ),
+        SimpleNamespace(
+            choices=[
+                SimpleNamespace(
+                    message=SimpleNamespace(content='{"done": true}', tool_calls=None)
+                )
+            ]
+        ),
+    ]
+
+    class FakeCompletions:
+        def __init__(self) -> None:
+            self.idx = 0
+
+        async def create(self, **kwargs):
+            resp = turn_responses[self.idx]
+            self.idx += 1
+            return resp
+
+    captured: list[tuple[str, str]] = []
+    fake_openai = SimpleNamespace(chat=SimpleNamespace(completions=FakeCompletions()))
+    settings = AgentSettings(deepinfra_api_key="dummy", deepinfra_model="test-model")
+    runner = BATAgentRunner(settings=settings, async_openai=fake_openai, max_steps=4)
+
+    result = asyncio.run(
+        runner.run_task(
+            session=session,
+            task="Open session",
+            on_live_view_url=lambda sid, url: captured.append((sid, url)),
+        )
+    )
+    assert captured == [("sess-999", "https://live.example/#l999")]
+    assert result.recording_url == "https://rec.example/#r999"
+
+
+def test_toolbox_client_stores_extra_headers() -> None:
+    client = FoundryToolboxMCPClient(
+        extra_headers={"x-ms-enable-sessionartifacts": "Enabled"},
+    )
+    assert client.extra_headers == {"x-ms-enable-sessionartifacts": "Enabled"}

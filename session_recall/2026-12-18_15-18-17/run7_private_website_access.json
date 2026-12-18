@@ -1,0 +1,62 @@
+{
+  "experiment": "private_website_access_vnet_injection",
+  "vnet": {
+    "name": "vnet-autobrief-priv",
+    "address_prefix": "10.20.0.0/16",
+    "playwright_subnet": {
+      "name": "snet-playwright",
+      "prefix": "10.20.1.0/27",
+      "delegation": "Microsoft.App/environments",
+      "service_association_link": "legionservicelink (ProvisioningState: Succeeded)"
+    },
+    "aci_subnet": {
+      "name": "snet-aci",
+      "prefix": "10.20.2.0/28",
+      "delegation": "Microsoft.ContainerInstance/containerGroups"
+    },
+    "cloud_native_testing_role": {
+      "principal_id": "69b2cf95-5a4b-4832-b011-f03322a93658",
+      "app_id": "847bd4c1-7486-4241-a783-f9bda69241c1",
+      "role": "Network Contributor"
+    }
+  },
+  "internal_target_app": {
+    "name": "aci-autobrief-priv",
+    "image": "mcr.microsoft.com/azuredocs/aci-helloworld",
+    "private_ip": "10.20.2.12",
+    "port": 80,
+    "public_ip": null,
+    "cleaned_up_after_test": true
+  },
+  "private_playwright_workspace": {
+    "name": "pw-autobrief-priv",
+    "workspace_id": "06977d9a-f86c-43d0-91df-79d3734933ad",
+    "location": "eastus",
+    "api_version": "2026-11-10-preview",
+    "arm_constraint_discovered": "RegionalAffinityRequiredForSubnet: regionalAffinity must be set to 'Disabled' when subnetId is provided",
+    "provisioning_state": "Succeeded"
+  },
+  "control_test_public_workspace": {
+    "workspace": "pw-autobrief-study",
+    "target_url": "http://10.20.2.12/",
+    "outcome": "failed_timeout",
+    "error": "httpx2.ReadTimeout after 45s (public cloud browser cannot route to private RFC 1918 IP)"
+  },
+  "private_test_vnet_workspace": {
+    "workspace": "pw-autobrief-priv",
+    "target_url": "http://10.20.2.12/",
+    "attempt_1_cold_start": {
+      "is_error": true,
+      "latency_ms": 34022.7,
+      "error": "BrowserUnavailable: The browser session was created, but it is not ready for automation. (correlationId: 07bdf769-ff24-4d0a-9331-f7644a06bc8b)"
+    },
+    "attempt_2_warm": {
+      "is_error": false,
+      "create_latency_ms": 8210.2,
+      "browser_session_id": "5c3571c2-468e-4ff4-bc6e-f0436caeb9e7",
+      "nav_title": "Welcome to Azure Container Instances!",
+      "snapshot_heading": "Welcome to Azure Container Instances!",
+      "screenshot_path": "session_recall/2026-12-18_15-18-17/screenshots_private/shot_1.png"
+    }
+  }
+}

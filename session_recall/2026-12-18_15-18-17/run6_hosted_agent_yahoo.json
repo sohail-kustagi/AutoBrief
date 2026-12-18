@@ -1,0 +1,75 @@
+{
+  "comparison": {
+    "target_url": "https://finance.yahoo.com/markets/commodities/",
+    "local_day3": {
+      "file": "session_recall/2026-12-17_17-54-55/run2_yahoo_commodities.json",
+      "browser_session_id": "33ec8379-93aa-4212-b361-7927234cfcf7",
+      "tool_calls": 6,
+      "llm_calls": 7,
+      "total_mcp_latency_ms": 16064.0,
+      "total_llm_latency_ms": 28490.75,
+      "total_duration_ms": 46272.73
+    },
+    "hosted_day4": {
+      "agent": "autobrief-bat-agent:1",
+      "session_id": "f45582cf86a4a5fbae4eb7d6608c642e269e022e04ab57e038b746e0f26acbd",
+      "conversation_id": "conv_030ea33b4987fefb00O4DeTq759HbU2WmKpJXnSbA0nZlNdJLv",
+      "trace_id": "62668f7cdfe073d46bc2d37c5f4a7d06",
+      "response_id": "caresp_030ea33b4987fefb00nlUktwF5u6lZFfji7hs1dwpZo5ZvxLOM",
+      "client_elapsed_seconds": 101.473,
+      "platform_resume_latency_ms": {
+        "total_response_headers": 7492,
+        "preprocess": 2109,
+        "infra": 1107,
+        "readiness": 2522,
+        "container": 1754
+      },
+      "payload": {
+        "hosted_env": "foundry-hosted",
+        "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+        "toolbox_endpoint": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj/toolboxes/autobrief-browser/mcp?api-version=v1",
+        "status": "completed",
+        "browser_session_id": "c3707bf2-5e77-4f37-b55d-d763a14b0507",
+        "tool_calls_count": 6,
+        "llm_calls": 7,
+        "error_count": 0,
+        "total_duration_ms": 92726.83,
+        "total_mcp_latency_ms": 12222.77,
+        "total_llm_latency_ms": 77794.92,
+        "tool_trace": [
+          {
+            "tool": "pw-autobrief-conn___create_browser_session",
+            "latency_ms": 1175.24,
+            "is_error": false
+          },
+          {
+            "tool": "pw-autobrief-conn___browser_navigate",
+            "latency_ms": 7908.98,
+            "is_error": false
+          },
+          {
+            "tool": "pw-autobrief-conn___browser_snapshot",
+            "latency_ms": 732.31,
+            "is_error": false
+          },
+          {
+            "tool": "pw-autobrief-conn___browser_find",
+            "latency_ms": 640.1,
+            "is_error": false
+          },
+          {
+            "tool": "pw-autobrief-conn___browser_find",
+            "latency_ms": 466.95,
+            "is_error": false
+          },
+          {
+            "tool": "pw-autobrief-conn___close_browser_session",
+            "latency_ms": 1299.19,
+            "is_error": false
+          }
+        ],
+        "result": "{\"commodities\": {\"Gold (GC=F)\": {\"price\": \"3,665.20\", \"percentChange\": \"-1.86%\"}, \"Crude Oil (CL=F)\": {\"price\": \"80.21\", \"percentChange\": \"-0.87%\"}}, \"status\": \"Failed to extract data due to no matches found\"}"
+      }
+    }
+  }
+}

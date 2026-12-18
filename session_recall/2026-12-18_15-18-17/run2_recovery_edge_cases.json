@@ -1,0 +1,233 @@
+{
+  "task": "In a single browser session: (1) Navigate to https://the-internet.herokuapp.com/dynamic_loading/2, take a snapshot, click Start, use browser_wait_for to wait for 'Hello World!', take a snapshot and record the loaded text; (2) Navigate to https://the-internet.herokuapp.com/javascript_alerts, take a snapshot, click 'Click for JS Confirm', accept the dialog using browser_handle_dialog (if not auto-handled), take a snapshot and record the result text, then click 'Click for JS Prompt', accept it with promptText='AutoBrief-OK', take a snapshot and record the result text; (3) Navigate to https://the-internet.herokuapp.com/windows, take a snapshot, click 'Click Here', list tabs with browser_tabs, select the new tab, take a snapshot and extract its heading ('New Window'); finally close the browser session and return all 3 results as clean JSON.",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  "toolbox_url": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj/toolboxes/autobrief-browser/mcp?api-version=v1",
+  "status": "completed",
+  "final_output": "{\"results\": {\"dynamic_loading\": \"Hello World!\", \"javascript_alerts\": {\"confirm\": \"You clicked: Ok\", \"prompt\": \"You entered: AutoBrief-OK\"}, \"new_window\": \"New Window\"}, \"status\": \"success\"}",
+  "browser_session_id": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+  "live_view_url": "https://live.playwright.microsoft.com/#[REDACTED_SIGNED_TOKEN]",
+  "recording_url": null,
+  "discovered_tools": [
+    "pw-autobrief-conn___browser_click",
+    "pw-autobrief-conn___browser_find",
+    "pw-autobrief-conn___browser_handle_dialog",
+    "pw-autobrief-conn___browser_navigate",
+    "pw-autobrief-conn___browser_snapshot",
+    "pw-autobrief-conn___browser_tabs",
+    "pw-autobrief-conn___browser_take_screenshot",
+    "pw-autobrief-conn___browser_type",
+    "pw-autobrief-conn___browser_wait_for",
+    "pw-autobrief-conn___close_browser_session",
+    "pw-autobrief-conn___create_browser_session"
+  ],
+  "tool_calls": [
+    {
+      "tool_name": "pw-autobrief-conn___create_browser_session",
+      "arguments": {},
+      "latency_ms": 1373.37,
+      "is_error": false,
+      "output_preview": "{\"browserSessionId\": \"64f3ede2-dff0-4e2e-9d3f-9acfed4c6182\"}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_navigate",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "url": "https://the-internet.herokuapp.com/dynamic_loading/2"
+      },
+      "latency_ms": 2845.05,
+      "is_error": false,
+      "output_preview": "URL: https://the-internet.herokuapp.com/dynamic_loading/2\nTitle: The Internet"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 582.09,
+      "is_error": false,
+      "output_preview": "- generic [active] [ref=e1]:\n  - link \"Skip to content\" [ref=e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Dynamically Loaded Page Elements\" [level=3] [ref=e9]\n      - 'heading \"Example 2: E"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_click",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "target": "e12"
+      },
+      "latency_ms": 1408.95,
+      "is_error": false,
+      "output_preview": "{\"clicked\":\"e12\",\"doubleClick\":false}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_wait_for",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "text": "Hello World!"
+      },
+      "latency_ms": 520.54,
+      "is_error": false,
+      "output_preview": "{\"waitedFor\":\"text\",\"text\":\"Hello World!\"}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 1312.92,
+      "is_error": false,
+      "output_preview": "- generic [active] [ref=e1]:\n  - link \"Skip to content\" [ref=e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=e5]\n  - main [ref=e7]:\n    - generic [ref=e8]:\n      - heading \"Dynamically Loaded Page Elements\" [level=3] [ref=e9]\n      - 'heading \"Example 2: E"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_navigate",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "url": "https://the-internet.herokuapp.com/javascript_alerts"
+      },
+      "latency_ms": 724.17,
+      "is_error": false,
+      "output_preview": "URL: https://the-internet.herokuapp.com/javascript_alerts\nTitle: The Internet"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 1511.26,
+      "is_error": false,
+      "output_preview": "- generic [active] [ref=f1e1]:\n  - link \"Skip to content\" [ref=f1e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f1e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f1e5]\n  - main [ref=f1e7]:\n    - generic [ref=f1e8]:\n      - heading \"JavaScript Alerts\" [level=3] [ref=f1e9]\n      - paragraph [ref=f1e10]: "
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_click",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "target": "f1e15"
+      },
+      "latency_ms": 545.97,
+      "is_error": false,
+      "output_preview": "A confirm dialog is blocking the page: I am a JS Confirm"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_handle_dialog",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "accept": true
+      },
+      "latency_ms": 640.63,
+      "is_error": false,
+      "output_preview": "{\"accepted\":true}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 1357.72,
+      "is_error": false,
+      "output_preview": "- generic [ref=f1e1]:\n  - link \"Skip to content\" [ref=f1e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f1e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f1e5]\n  - main [ref=f1e7]:\n    - generic [ref=f1e8]:\n      - heading \"JavaScript Alerts\" [level=3] [ref=f1e9]\n      - paragraph [ref=f1e10]: Here are "
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_click",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "target": "f1e17"
+      },
+      "latency_ms": 548.72,
+      "is_error": false,
+      "output_preview": "A prompt dialog is blocking the page: I am a JS prompt"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_handle_dialog",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "accept": true,
+        "promptText": "AutoBrief-OK"
+      },
+      "latency_ms": 588.86,
+      "is_error": false,
+      "output_preview": "{\"accepted\":true}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 673.8,
+      "is_error": false,
+      "output_preview": "- generic [ref=f1e1]:\n  - link \"Skip to content\" [ref=f1e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f1e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f1e5]\n  - main [ref=f1e7]:\n    - generic [ref=f1e8]:\n      - heading \"JavaScript Alerts\" [level=3] [ref=f1e9]\n      - paragraph [ref=f1e10]: Here are "
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_navigate",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "url": "https://the-internet.herokuapp.com/windows"
+      },
+      "latency_ms": 576.72,
+      "is_error": false,
+      "output_preview": "URL: https://the-internet.herokuapp.com/windows\nTitle: The Internet"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 540.8,
+      "is_error": false,
+      "output_preview": "- generic [active] [ref=f2e1]:\n  - link \"Skip to content\" [ref=f2e2] [cursor=pointer]:\n    - /url: \"#content\"\n  - 'link \"The Internet: home\" [ref=f2e3] [cursor=pointer]':\n    - /url: /\n    - text: The Internet powered by Sauce Labs\n  - region \"Messages\" [ref=f2e5]\n  - main [ref=f2e7]:\n    - generic [ref=f2e8]:\n      - heading \"Opening a new window\" [level=3] [ref=f2e9]\n      - link \"Click Here\" [r"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_click",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "target": "f2e10"
+      },
+      "latency_ms": 1374.96,
+      "is_error": false,
+      "output_preview": "{\"clicked\":\"f2e10\",\"doubleClick\":false}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_tabs",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "action": "list"
+      },
+      "latency_ms": 535.79,
+      "is_error": false,
+      "output_preview": "{\"tabs\":[{\"index\":0,\"url\":\"https://the-internet.herokuapp.com/windows\",\"title\":\"The Internet\",\"active\":false},{\"index\":1,\"url\":\"https://the-internet.herokuapp.com/windows/new\",\"title\":\"New Window\",\"active\":true}]}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_tabs",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182",
+        "action": "select",
+        "index": 1
+      },
+      "latency_ms": 509.08,
+      "is_error": false,
+      "output_preview": "{\"tabs\":[{\"index\":0,\"url\":\"https://the-internet.herokuapp.com/windows\",\"title\":\"The Internet\",\"active\":false},{\"index\":1,\"url\":\"https://the-internet.herokuapp.com/windows/new\",\"title\":\"New Window\",\"active\":true}],\"active\":1}"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___browser_snapshot",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 515.16,
+      "is_error": false,
+      "output_preview": "- heading \"New Window\" [level=3] [ref=e3]"
+    },
+    {
+      "tool_name": "pw-autobrief-conn___close_browser_session",
+      "arguments": {
+        "browserSessionId": "64f3ede2-dff0-4e2e-9d3f-9acfed4c6182"
+      },
+      "latency_ms": 1261.44,
+      "is_error": false,
+      "output_preview": "{\"status\": \"ok\"}"
+    }
+  ],
+  "llm_calls": 22,
+  "error_count": 0,
+  "recovered_errors": 0,
+  "resumed_session": false,
+  "total_llm_latency_ms": 93221.46,
+  "total_mcp_latency_ms": 19948.0,
+  "total_duration_ms": 114717.26
+}

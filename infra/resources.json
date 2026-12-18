@@ -56,6 +56,33 @@
       "location": "eastus",
       "appId": "e2071d20-9de9-412a-8339-7f6f60643723",
       "resourceId": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/microsoft.insights/components/appi-autobrief"
+    },
+    "hostedAgent": {
+      "name": "autobrief-bat-agent",
+      "version": "1",
+      "deployMode": "code",
+      "runtime": "python_3_13",
+      "responsesEndpoint": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj/agents/autobrief-bat-agent/endpoint/protocols/openai/responses?api-version=v1",
+      "instanceIdentityPrincipalId": "6255ebfe-e8b8-4da9-afc3-a0b7cfc645d0",
+      "blueprintPrincipalId": "1a913307-ee3b-43e0-961b-7d6007e0089b"
+    },
+    "privateVnet": {
+      "name": "vnet-autobrief-priv",
+      "location": "eastus",
+      "addressPrefix": "10.20.0.0/16",
+      "subnets": [
+        { "name": "snet-playwright", "prefix": "10.20.1.0/27", "delegation": "Microsoft.App/environments" },
+        { "name": "snet-aci", "prefix": "10.20.2.0/28", "delegation": "Microsoft.ContainerInstance/containerGroups" }
+      ]
+    },
+    "privatePlaywrightWorkspace": {
+      "name": "pw-autobrief-priv",
+      "location": "eastus",
+      "workspaceId": "06977d9a-f86c-43d0-91df-79d3734933ad",
+      "dataplaneUri": "https://eastus.api.playwright.microsoft.com/playwrightworkspaces/06977d9a-f86c-43d0-91df-79d3734933ad",
+      "localAuth": "Disabled",
+      "regionalAffinity": "Disabled",
+      "principalId": "5c78b263-3b3d-43ee-9675-00128fd3a080"
     }
   }
 }

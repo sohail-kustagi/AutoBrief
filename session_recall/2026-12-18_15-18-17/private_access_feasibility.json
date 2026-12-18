@@ -1,0 +1,73 @@
+{
+  "provider_Microsoft_Network": {
+    "rc": 0,
+    "stdout": "NotRegistered",
+    "stderr": ""
+  },
+  "provider_Microsoft_App": {
+    "rc": 0,
+    "stdout": "NotRegistered",
+    "stderr": ""
+  },
+  "sp_CloudNativeTesting": {
+    "rc": 0,
+    "stdout": "[\n  {\n    \"appId\": \"847bd4c1-7486-4241-a783-f9bda69241c1\",\n    \"displayName\": \"CloudNativeTesting\",\n    \"id\": \"69b2cf95-5a4b-4832-b011-f03322a93658\"\n  }\n]",
+    "stderr": ""
+  },
+  "sp_CloudNative_fallback": null,
+  "kv_autobrief_sk84_role_assignments": [
+    {
+      "principalId": "cecdec55-b5e4-4f99-b105-ce8650489401",
+      "role": "Key Vault Secrets Officer"
+    },
+    {
+      "principalId": "6ba6a69e-0e9a-49b7-b3ca-6d98223193e7",
+      "role": "Key Vault Secrets User"
+    },
+    {
+      "principalId": "8f7b9114-7475-48c5-b85b-70fdb0100d22",
+      "role": "Key Vault Secrets User"
+    }
+  ],
+  "playwright_workspace_2026_11_10_preview": {
+    "id": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/Microsoft.LoadTestService/playwrightworkspaces/pw-autobrief-study",
+    "identity": {
+      "principalId": "7df6f3fe-3d20-4e4d-b9f4-385a82f6aa75",
+      "tenantId": "7ec03965-77dd-43f3-aac7-e02b5775d2f6",
+      "type": "SystemAssigned"
+    },
+    "location": "eastus",
+    "name": "pw-autobrief-study",
+    "properties": {
+      "browserProfile": "Enabled",
+      "browserProxy": "Enabled",
+      "dataplaneUri": "https://eastus.api.playwright.microsoft.com/playwrightworkspaces/dd58e141-3345-458d-a1ec-925fdaebf37a",
+      "localAuth": "Disabled",
+      "provisioningState": "Succeeded",
+      "regionalAffinity": "Enabled",
+      "reporting": "Enabled",
+      "sessionArtifacts": "Enabled",
+      "storageIdentity": {
+        "resourceId": null,
+        "type": "SystemAssigned"
+      },
+      "storageUri": "https://pwstrgrgautobriefstuad84.blob.core.windows.net",
+      "subnetId": null,
+      "webBotAuth": {
+        "status": "Disabled"
+      },
+      "workspaceId": "dd58e141-3345-458d-a1ec-925fdaebf37a"
+    },
+    "systemData": {
+      "createdAt": "2026-12-16T14:45:58.4585736Z",
+      "createdBy": "sohailfkustagi1@gmail.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-12-16T14:46:25.9542604Z",
+      "lastModifiedBy": "sohailfkustagi1@gmail.com",
+      "lastModifiedByType": "User"
+    },
+    "tags": {},
+    "type": "microsoft.loadtestservice/playwrightworkspaces"
+  },
+  "playwright_mi_principal_id": "7df6f3fe-3d20-4e4d-b9f4-385a82f6aa75"
+}

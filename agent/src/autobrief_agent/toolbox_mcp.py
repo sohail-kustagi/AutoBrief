@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import time
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 import httpx2
@@ -31,6 +33,7 @@ class MCPToolCallRecord:
     is_error: bool
     output_preview: str
     live_view_url: str | None = None
+    recording_url: str | None = None
 
 
 @dataclass
@@ -56,18 +59,27 @@ class MCPToolSpec:
         }
 
 
-def scrub_live_view_url(text: str) -> tuple[str, str | None]:
-    """Strip liveViewUrl from create_browser_session JSON so signed URLs are preserved cleanly."""
+def scrub_session_urls(text: str) -> tuple[str, str | None, str | None]:
+    """Strip liveViewUrl and recordingUrl from create_browser_session JSON cleanly."""
     try:
         parsed = json.loads(text)
     except json.JSONDecodeError:
-        return text, None
+        return text, None, None
     if not isinstance(parsed, dict) or "browserSessionId" not in parsed:
-        return text, None
+        return text, None, None
     live_view_url = parsed.pop("liveViewUrl", None)
-    if not isinstance(live_view_url, str) or not live_view_url:
-        return text, None
-    return json.dumps(parsed, ensure_ascii=False), live_view_url
+    recording_url = parsed.pop("recordingUrl", None)
+    resolved_live = live_view_url if isinstance(live_view_url, str) and live_view_url else None
+    resolved_rec = recording_url if isinstance(recording_url, str) and recording_url else None
+    if not resolved_live and not resolved_rec:
+        return text, None, None
+    return json.dumps(parsed, ensure_ascii=False), resolved_live, resolved_rec
+
+
+def scrub_live_view_url(text: str) -> tuple[str, str | None]:
+    """Strip liveViewUrl from create_browser_session JSON so signed URLs are preserved cleanly."""
+    cleaned, live_view_url, _ = scrub_session_urls(text)
+    return cleaned, live_view_url
 
 
 class FoundryToolboxMCPClient:
@@ -78,10 +90,14 @@ class FoundryToolboxMCPClient:
         toolbox_url: str = DEFAULT_TOOLBOX_MCP_URL,
         allowed_tools: set[str] | None = None,
         timeout_seconds: float = 120.0,
+        extra_headers: dict[str, str] | None = None,
+        screenshot_dir: str | Path | None = None,
     ) -> None:
         self.toolbox_url = toolbox_url
         self.allowed_tools = allowed_tools
         self.timeout_seconds = timeout_seconds
+        self.extra_headers = dict(extra_headers) if extra_headers else {}
+        self.screenshot_dir = Path(screenshot_dir) if screenshot_dir else None
 
     async def _get_bearer_token(self) -> str:
         async with DefaultAzureCredential() as credential:
@@ -92,8 +108,10 @@ class FoundryToolboxMCPClient:
     async def connect(self) -> AsyncIterator["ToolboxSession"]:
         """Open an authenticated Streamable HTTP MCP session against the Foundry Toolbox."""
         token = await self._get_bearer_token()
+        headers = {k: v for k, v in self.extra_headers.items() if k.lower() != "authorization"}
+        headers["Authorization"] = f"Bearer {token}"
         async with httpx2.AsyncClient(
-            headers={"Authorization": f"Bearer {token}"},
+            headers=headers,
             timeout=httpx2.Timeout(self.timeout_seconds),
         ) as http_client:
             async with streamable_http_client(
@@ -105,6 +123,7 @@ class FoundryToolboxMCPClient:
                         session=session,
                         server_info=init_result.server_info,
                         allowed_tools=self.allowed_tools,
+                        screenshot_dir=self.screenshot_dir,
                     )
 
 
@@ -116,10 +135,13 @@ class ToolboxSession:
         session: Any,
         server_info: Any = None,
         allowed_tools: set[str] | None = None,
+        screenshot_dir: str | Path | None = None,
     ) -> None:
         self._session = session
         self.server_info = server_info
         self.allowed_tools = allowed_tools
+        self.screenshot_dir = Path(screenshot_dir) if screenshot_dir else None
+        self._shot_counter = 0
 
     async def list_tools(self) -> list[MCPToolSpec]:
         """Discover tools from the Toolbox MCP server, filtered by allowed_tools if set."""
@@ -172,16 +194,28 @@ class ToolboxSession:
         latency_ms = round((time.perf_counter() - start) * 1000, 2)
         parts: list[str] = []
         live_view_url: str | None = None
+        recording_url: str | None = None
         for block in getattr(result, "content", []) or []:
             text = getattr(block, "text", None)
             if text:
-                cleaned, found_url = scrub_live_view_url(text)
+                cleaned, found_url, found_rec = scrub_session_urls(text)
                 if found_url:
                     live_view_url = found_url
+                if found_rec:
+                    recording_url = found_rec
                 parts.append(cleaned)
             elif getattr(block, "type", None) == "image":
                 mime = getattr(block, "mime_type", getattr(block, "mimeType", "image/png"))
-                parts.append(f"[image:{mime}]")
+                img_data = getattr(block, "data", None)
+                if self.screenshot_dir and isinstance(img_data, str) and img_data:
+                    self._shot_counter += 1
+                    ext = "jpg" if "jpeg" in mime or "jpg" in mime else "png"
+                    self.screenshot_dir.mkdir(parents=True, exist_ok=True)
+                    shot_path = self.screenshot_dir / f"shot_{self._shot_counter}.{ext}"
+                    shot_path.write_bytes(base64.b64decode(img_data))
+                    parts.append(f"[image:{mime} saved={shot_path}]")
+                else:
+                    parts.append(f"[image:{mime}]")
 
         combined = "\n".join(parts) if parts else json.dumps({"status": "ok"})
         is_error = bool(getattr(result, "is_error", getattr(result, "isError", False)))
@@ -192,5 +226,6 @@ class ToolboxSession:
             is_error=is_error,
             output_preview=combined[:400],
             live_view_url=live_view_url,
+            recording_url=recording_url,
         )
         return combined, record

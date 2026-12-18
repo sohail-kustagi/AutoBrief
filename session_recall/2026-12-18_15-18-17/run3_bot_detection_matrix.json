@@ -1,0 +1,132 @@
+{
+  "browser_session_id": "c775783a-e215-4f6d-9b8c-614fff0c0798",
+  "sites": [
+    {
+      "label": "sannysoft",
+      "url": "https://bot.sannysoft.com/",
+      "nav_is_error": false,
+      "nav_latency_ms": 4143.54,
+      "title": "Antibot",
+      "main_http_status": 200,
+      "total_network_requests": 22,
+      "http_4xx_5xx_sample": [],
+      "console_errors": 1,
+      "console_warnings": 0,
+      "challenge_or_bot_keywords": [],
+      "snapshot_excerpt": "- generic [active] [ref=e1]:\n  - heading \"Intoli.com tests + additions\" [level=1] [ref=e2]\n  - table [ref=e3]:\n    - rowgroup [ref=e4]:\n      - row [ref=e5]:\n        - columnheader \"Test Name\" [ref=e6]\n        - columnheader \"Result\" [ref=e7]\n      - row [ref=e8]:\n        - cell \"User Agent (Old)\" [ref=e9]:\n          - text: User Agent\n          - generic [ref=e10]: (Old)\n        - cell \"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\" [ref=e11]\n      - row [ref=e12]:\n        - cell \"WebDriver (New)\" [ref=e13]:\n          - text: WebDriver\n          - generic [ref=e14]: (New)\n        - cell \"present (failed)\" [ref=e15]\n      - row [ref=e16]:\n        - cell \"WebDriver Advanced\" [ref=e17]\n        - cell \"passed\" [ref=e18]\n      - row [ref=e19]:\n        - cell \"Chrome (New)\" [ref=e20]:\n          - text: Chrome\n          - generic [ref=e21]: (New)\n        - cell \"missing (failed)\" [ref=e22]\n      - row [ref=e23]:\n        - cell \"Permissions (New)\" [ref=e24]:\n          - text: Permissions\n          - generic [ref=e25]: (New)\n        - cell \"prompt\" [ref=e26]\n      - row [ref=e27]:\n        - cell \"Plugins Length (Old)\" [ref=e28]:\n          - text: Plugins Length\n          - generic [ref=e29]: (Old)\n        - cell \"0\" [ref=e30]\n      - row [ref=e31]:\n        - cell \"Plugins is of type PluginArray\" [ref=e32]\n        - cell \"failed\" [ref=e33]\n      - row [ref=e34]:\n        - cell \"Languages (Old)\" [ref=e35]:\n          - text: Languages\n          - generic [ref=e36]: (Old)\n        - cell \"en-US\" [ref=e37]\n      - row [ref=e38]:\n        - cell \"WebGL Vendor\" [ref=e39]\n        - cell \"Google Inc. (Google)\" [ref=e40]\n      - row [ref=e41]:\n        - cell \"WebGL Renderer\" [ref=e42]\n        - cell \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\" [ref=e43]\n      - row [ref=e44]:\n        - cell \"Broken Image Dimensions\" [ref=e45]\n        - cell \"16x16\" [ref=e46]\n  - heading [level=1] [ref=e47]:\n    - link \"Fingerprint Scanner\" [ref=e48] [cursor=pointer]:\n      - /url: https://github.com/antoinevastel/fpscanner\n    - text: tests\n  - table [ref=e49]:\n    - row [ref=e50]:\n      - cell \"PHANTOM_UA\" [ref=e51]\n      - cell \"ok\" [ref=e52]\n      - 'cell \"{ \\\"userAgent\\\": \\\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36\\\" }\" [ref=e53]'\n    - row [ref=e55]:\n      - cell \"PHANTOM_PROPERTIES\" [ref=e56]\n      - cell \"ok\" [ref=e57]\n      - 'cell \"{ \\\"attributesFound\\\": [ false, false, false ] }\" [ref=e58]'\n    - row [ref=e60]:\n      - cell \"PHANTOM_ETSL\" [ref=e61]\n      - cell \"ok\" [ref=e62]\n      - 'cell \"{ \\\"etsl\\\": 33 }\" [ref=e63]'\n    - row [ref=e65]:\n      - cell \"PHANTOM_LANGUAGE\" [ref=e66]\n      - cell \"ok\" [ref=e67]\n      - 'cell \"{ \\\"languages\\\": [ \\\"en-US\\\" ] }\" [ref=e68]'\n    - row [ref=e70]:\n      - cell \"PHANTOM_WEBSOCKET\" [ref=e71]\n      - cell \"ok\" [ref=e72]\n      - 'cell \"{}\" [ref=e73]'\n    - row [ref=e75]:\n      - cell \"MQ_SCREEN\" [ref=e76]\n      - cell \"ok\" [ref=e77]\n      - 'cell \"{}\" [ref=e78]'\n    - row [ref=e80]:\n      - cell \"PHANTOM_OVERFLOW\" [ref=e81]\n      - cell \"ok\" [ref=e82]\n      - 'cell \"{ \\\"depth\\\": 9582, \\\"errorMessage\\\": \\\"Maximum call stack size exceeded\\\", \\\"errorName\\\": \\\"RangeError\\\", \\\"errorStacklength\\\": 894 }\" [ref=e83]'\n    - row [ref=e85]:\n      - cell \"PHANTOM_WINDOW_HEIGHT\" [ref=e86]\n      - cell \"ok\" [ref=e87]\n      - 'cell \"{ \\\"wInnerHeight\\\": 720, \\\"wOuterHeight\\\": 720, \\\"wOuterWidth\\\": 1280, \\\"wInnerWidth\\\": 1280, \\\"wScreenX\\\": 0, \\\"wPageXOffset\\\": 0, \\\"wPageYOffset\\\": 0, \\\"cWidth\\\": 1264, \\\"cHeight\\\": 1579, \\\"sWidth\\\": 1280, \\\"sHeight\\\": 720, \\\"sAvailWidth\\\": 1280, \\\"sAvailHeight\\\": 720, \\\"sColorDepth\\\": 24, \\\"sPixelDepth\\\": 24, \\\"wDevicePixelRatio\\\": 1 }\" [ref=e88]'\n    - row [ref=e90]:\n      - cell \"HEADCHR_UA\" [ref=e91]\n      - cell \"FAIL\" [ref=e92]\n      - 'cell \"{ \\\"userAgent\\\": \\\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
+      "screenshot_info": "OutputTooLarge: The screenshot is too large to return. Capture a smaller area or use JPEG, then try again. (correlationId: 4a50bd90-25d6-4b9e-a9f0-7e6642bba37a)",
+      "total_probe_ms": 7117.09
+    },
+    {
+      "label": "areyouheadless",
+      "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+      "nav_is_error": false,
+      "nav_latency_ms": 967.83,
+      "title": "502 Bad Gateway",
+      "main_http_status": 200,
+      "total_network_requests": 23,
+      "http_4xx_5xx_sample": [
+        {
+          "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+          "status": 502
+        }
+      ],
+      "console_errors": 2,
+      "console_warnings": 0,
+      "challenge_or_bot_keywords": [],
+      "snapshot_excerpt": "- generic [active] [ref=f8e1]:\n  - heading \"502 Bad Gateway\" [level=1] [ref=f8e3]\n  - separator [ref=f8e4]\n  - generic [ref=f8e5]: nginx/1.18.0 (Ubuntu)",
+      "screenshot_info": null,
+      "total_probe_ms": 2544.04
+    },
+    {
+      "label": "huggingface",
+      "url": "https://huggingface.co/models",
+      "nav_is_error": false,
+      "nav_latency_ms": 1646.57,
+      "title": "Models \u2013 Hugging Face",
+      "main_http_status": 200,
+      "total_network_requests": 174,
+      "http_4xx_5xx_sample": [
+        {
+          "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+          "status": 502
+        }
+      ],
+      "console_errors": 2,
+      "console_warnings": 0,
+      "challenge_or_bot_keywords": [
+        "cloudflare"
+      ],
+      "snapshot_excerpt": "- generic [ref=f9e2]:\n  - banner [ref=f9e4]:\n    - generic [ref=f9e5]:\n      - generic [ref=f9e6]:\n        - link \"Hugging Face's logo Hugging Face\" [ref=f9e7] [cursor=pointer]:\n          - /url: /\n          - img \"Hugging Face's logo\" [ref=f9e8]\n          - generic [ref=f9e9]: Hugging Face\n        - button \"Search models, datasets, users...\" [ref=f9e11]:\n          - generic [aria-hidden] [ref=f9e15]: Ctrl K\n      - navigation \"Main\" [ref=f9e16]:\n        - list [ref=f9e17]:\n          - listitem [ref=f9e18]:\n            - link \"Models\" [ref=f9e19] [cursor=pointer]:\n              - /url: /models\n          - listitem [ref=f9e24]:\n            - link \"Datasets\" [ref=f9e25] [cursor=pointer]:\n              - /url: /datasets\n          - listitem [ref=f9e31]:\n            - link \"Spaces\" [ref=f9e32] [cursor=pointer]:\n              - /url: /spaces\n          - listitem [ref=f9e37]:\n            - link \"Buckets\" [ref=f9e38] [cursor=pointer]:\n              - /url: /storage\n          - listitem [ref=f9e43]:\n            - link \"Docs\" [ref=f9e44] [cursor=pointer]:\n              - /url: /docs\n          - listitem [ref=f9e49]:\n            - link \"Pricing\" [ref=f9e50] [cursor=pointer]:\n              - /url: /pricing\n          - listitem [ref=f9e51]:\n            - generic [ref=f9e52]\n          - listitem [ref=f9e171]:\n            - separator [ref=f9e172]\n          - listitem [ref=f9e173]:\n            - link \"Log In\" [ref=f9e174] [cursor=pointer]:\n              - /url: /login\n          - listitem [",
+      "screenshot_info": null,
+      "total_probe_ms": 3240.04
+    },
+    {
+      "label": "github_trending",
+      "url": "https://github.com/trending",
+      "nav_is_error": false,
+      "nav_latency_ms": 2496.5,
+      "title": "Trending repositories on GitHub today \u00b7 GitHub",
+      "main_http_status": 200,
+      "total_network_requests": 287,
+      "http_4xx_5xx_sample": [
+        {
+          "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+          "status": 502
+        }
+      ],
+      "console_errors": 2,
+      "console_warnings": 0,
+      "challenge_or_bot_keywords": [],
+      "snapshot_excerpt": "- generic [ref=f12e2]:\n  - generic [ref=f12e3]:\n    - link \"Skip to content\" [ref=f12e4] [cursor=pointer]:\n      - /url: \"#start-of-content\"\n    - banner [ref=f12e9]:\n      - heading \"Navigation Menu\" [level=2] [ref=f12e10]\n      - generic [ref=f12e11]:\n        - link \"Homepage\" [ref=f12e14] [cursor=pointer]:\n          - /url: /\n        - generic [ref=f12e17]:\n          - navigation \"Global\" [ref=f12e18]:\n            - list [ref=f12e19]\n          - generic [ref=f12e42]:\n            - button \"Search or jump to, type / to search\" [ref=f12e44] [cursor=pointer]\n            - generic [ref=f12e50]\n  - main [ref=f12e64]:\n    - navigation \"Explore navigation\" [ref=f12e66]:\n      - generic [ref=f12e67]:\n        - link \"Explore\" [ref=f12e68] [cursor=pointer]:\n          - /url: /explore\n        - link \"Topics\" [ref=f12e69] [cursor=pointer]:\n          - /url: /topics\n        - link \"Trending\" [ref=f12e70] [cursor=pointer]:\n          - /url: /trending\n        - link \"Collections\" [ref=f12e71] [cursor=pointer]:\n          - /url: /collections\n        - link \"Events\" [ref=f12e72] [cursor=pointer]:\n          - /url: /events\n        - link \"GitHub Sponsors\" [ref=f12e73] [cursor=pointer]:\n          - /url: /sponsors/explore\n    - generic [ref=f12e75]:\n      - heading \"Trending\" [level=1] [ref=f12e76]\n      - paragraph [ref=f12e77]: See what the GitHub community is most excited about today.\n    - generic [ref=f12e79]:\n      - generic [ref=f12e80]:\n        - navigation \"Trending\" [ref=f12e81]:\n  ",
+      "screenshot_info": null,
+      "total_probe_ms": 4185.34
+    },
+    {
+      "label": "cnbc_markets",
+      "url": "https://www.cnbc.com/markets/",
+      "nav_is_error": false,
+      "nav_latency_ms": 2622.42,
+      "title": "Markets: Indexes, Bonds, Forex, Key Commodities, ETFs",
+      "main_http_status": 200,
+      "total_network_requests": 433,
+      "http_4xx_5xx_sample": [
+        {
+          "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+          "status": 502
+        }
+      ],
+      "console_errors": 3,
+      "console_warnings": 1,
+      "challenge_or_bot_keywords": [],
+      "snapshot_excerpt": "- generic [ref=f13e1]:\n  - generic [ref=f13e4]:\n    - link \"Skip Navigation\" [ref=f13e5] [cursor=pointer]:\n      - /url: \"#MainContent\"\n    - banner [ref=f13e6]:\n      - generic [ref=f13e7]:\n        - generic:\n          - generic:\n            - link \"CNBC\" [ref=f13e9] [cursor=pointer]:\n              - /url: //www.cnbc.com/\n            - generic\n            - generic [ref=f13e55]\n    - text: \ue92c \ue92b \ue92d \ue92a \ue948 \ue92c\n    - main [ref=f13e79]:\n      - paragraph\n      - generic [ref=f13e82]:\n        - generic [ref=f13e88]:\n          - heading \"Markets\" [level=1] [ref=f13e90]\n          - navigation [ref=f13e92]:\n            - list [ref=f13e93]\n        - generic [ref=f13e118]:\n          - generic [ref=f13e119]:\n            - generic [ref=f13e121]\n            - generic [ref=f13e202]\n            - generic [ref=f13e352]\n          - generic [ref=f13e684]:\n            - heading \"QUOTE FINDER\" [level=2] [ref=f13e685]\n            - generic [ref=f13e687]\n            - generic [ref=f13e691]\n        - generic [ref=f13e735]:\n          - heading \"Trending Now\" [level=2] [ref=f13e736]\n          - list [ref=f13e737]:\n            - listitem [ref=f13e738]\n            - listitem [ref=f13e742]\n            - listitem [ref=f13e746]\n            - listitem [ref=f13e750]\n            - listitem [ref=f13e754]\n        - generic [ref=f13e761]:\n          - heading \"Regional\" [level=2] [ref=f13e764]\n          - generic [ref=f13e765]:\n            - generic [ref=f13e766]\n            - generic [ref=f13e900]\n            - gener",
+      "screenshot_info": null,
+      "total_probe_ms": 4749.5
+    },
+    {
+      "label": "techcrunch",
+      "url": "https://techcrunch.com/",
+      "nav_is_error": false,
+      "nav_latency_ms": 5327.75,
+      "title": "TechCrunch | Startup and Technology News",
+      "main_http_status": 200,
+      "total_network_requests": 701,
+      "http_4xx_5xx_sample": [
+        {
+          "url": "https://arh.antoinevastel.com/bots/areyouheadless",
+          "status": 502
+        },
+        {
+          "url": "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/pat/a6bd4e89ee66060f/1797587883879/05bbe9e836f1fa6ab203",
+          "status": 401
+        }
+      ],
+      "console_errors": 13,
+      "console_warnings": 30,
+      "challenge_or_bot_keywords": [],
+      "snapshot_excerpt": "- generic [active] [ref=f22e1]:\n  - link \"Skip to content\" [ref=f22e2] [cursor=pointer]:\n    - /url: \"#wp--skip-link--target\"\n  - generic [ref=f22e3]:\n    - banner [ref=f22e4]:\n      - generic [ref=f22e7]:\n        - generic [ref=f22e8] [cursor=pointer]: TechCrunch Desktop Logo\n        - generic [ref=f22e10]:\n          - 'navigation \"Redesign: Primary Navigation\" [ref=f22e11]':\n            - list [ref=f22e12]\n          - 'navigation \"Redesign: Secondary Navigation\" [ref=f22e30]':\n            - list [ref=f22e31]\n        - generic [ref=f22e39]:\n          - button \"Site Search Toggle\" [ref=f22e41] [cursor=pointer]\n          - generic [ref=f22e43]:\n            - button \"Mega Menu Toggle\" [ref=f22e44] [cursor=pointer]\n            - generic [aria-hidden]\n    - generic [ref=f22e46]:\n      - iframe [ref=f22e50]:\n        - link \"Advertisement\" [ref=f50e4] [cursor=pointer]:\n          - /url: https://adclick.g.doubleclick.net/pcs/click?xai=AKAOjstT7BEfdMNLtSBvZAs9TcQzG9eITxR1lHV0NyR8YLJRqtL08PaWqVqH5yFyS2RsuD0phbaSF43uh6c3JLttcWyJAUzb7-efxeQC2I3xf6B4KDhsGyH9wwWUVKnSRhUwYIClmg4vmiBz_i35MXHlRA9HYY24xZshYCX_r3JOUuFTC16lsEYOrAoLxdy1a6V3i0e6C3Mp1PbKkKeQCiA3HsTzTL9UTjl8ekyIc69SQsW1fQCqenpQjvwtnG5CaX0L8wHLsHJeam7ixv8-uIK6Yi9XHwRcbkepmeKMSZFlYD_TI5_L2FtLqsWpdZ2w0SNUaPovElWk8LrUbp27hTUVsq8SKEYdZhn7sEdnKuzxHUmtt3cqtZ8N0L6u6FvF0y4nch1qVLBGlqWVvq3cCm7Y0Rpcbk7fW8udV6q5Iu-dAD5qbUW9OJXnR0WBLMFjlsc_gS_4rBwnRoglUBzMWCLQMfqQQaUcfkg-JDy07pF277IQOs_lvdVxtzQCmvl67PLPIj7rRRGl-cy7_sRhGI1RmWuBdo02WKLFopCdWYKU1_",
+      "screenshot_info": null,
+      "total_probe_ms": 8372.75
+    }
+  ]
+}

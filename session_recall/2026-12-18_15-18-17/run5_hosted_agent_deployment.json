@@ -1,0 +1,98 @@
+{
+  "agent_name": "autobrief-bat-agent",
+  "version": "1",
+  "status": "active",
+  "deploy_mode": "code",
+  "runtime": "python_3_13",
+  "dependency_resolution": "remote_build",
+  "deploy_duration_seconds": 122,
+  "agent_guid": "4f49fe38-86a5-4d90-9ad6-adeba3c698de",
+  "instance_identity_principal_id": "6255ebfe-e8b8-4da9-afc3-a0b7cfc645d0",
+  "blueprint_principal_id": "1a913307-ee3b-43e0-961b-7d6007e0089b",
+  "blueprint_reference_id": "autobrief-bat-agent-4f49f",
+  "responses_endpoint": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj/agents/autobrief-bat-agent/endpoint/protocols/openai/responses?api-version=v1",
+  "rbac_assigned_to_instance_identity": [
+    {
+      "role": "Key Vault Secrets User",
+      "scope": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/Microsoft.KeyVault/vaults/kv-autobrief-sk84"
+    },
+    {
+      "role": "Foundry User",
+      "scope": "/subscriptions/2d2d77f2-c699-40d5-b404-94b5a2e42f8f/resourceGroups/rg-autobrief-study/providers/Microsoft.CognitiveServices/accounts/foundry-autobrief-sk"
+    }
+  ],
+  "local_smoke_test": {
+    "status_code": 200,
+    "elapsed_seconds": 42.48,
+    "browser_session_id": "ac391cb4-1f60-4b18-95e7-e5ddc228d09f",
+    "tool_calls_count": 4,
+    "error_count": 0,
+    "total_mcp_latency_ms": 9498.24,
+    "total_llm_latency_ms": 25427.18
+  },
+  "cloud_invocation": {
+    "session_id": "f45582cf86a4a5fbae4eb7d6608c642e269e022e04ab57e038b746e0f26acbd",
+    "conversation_id": "conv_030ea33b4987fefb00O4DeTq759HbU2WmKpJXnSbA0nZlNdJLv",
+    "trace_id": "f6037ae7a7afad4cdfc44add95be9c17",
+    "response_id": "caresp_030ea33b4987fefb00GfNteNgAXqEx0WrMqm4J7dUDaMrwYb2u",
+    "client_elapsed_seconds": 52.044,
+    "platform_cold_latency_ms": {
+      "total_response_headers": 7178,
+      "preprocess": 157,
+      "infra": 1543,
+      "readiness": 3547,
+      "container": 1931
+    },
+    "payload": {
+      "hosted_env": "foundry-hosted",
+      "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+      "toolbox_endpoint": "https://foundry-autobrief-sk.services.ai.azure.com/api/projects/autobrief-proj/toolboxes/autobrief-browser/mcp?api-version=v1",
+      "status": "completed",
+      "browser_session_id": "44011e07-4a38-4366-87e2-5c15a6f175b8",
+      "tool_calls_count": 7,
+      "llm_calls": 8,
+      "error_count": 0,
+      "total_duration_ms": 44454.92,
+      "total_mcp_latency_ms": 6855.94,
+      "total_llm_latency_ms": 35371.09,
+      "tool_trace": [
+        {
+          "tool": "pw-autobrief-conn___create_browser_session",
+          "latency_ms": 1253.12,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___browser_navigate",
+          "latency_ms": 3366.25,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___browser_snapshot",
+          "latency_ms": 298.06,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___browser_click",
+          "latency_ms": 393.23,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___browser_wait_for",
+          "latency_ms": 1056.82,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___browser_snapshot",
+          "latency_ms": 250.98,
+          "is_error": false
+        },
+        {
+          "tool": "pw-autobrief-conn___close_browser_session",
+          "latency_ms": 237.48,
+          "is_error": false
+        }
+      ],
+      "result": "{\"loadedText\": \"Hello World!\", \"status\": \"success\"}"
+    }
+  }
+}

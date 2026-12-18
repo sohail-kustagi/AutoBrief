@@ -1,3 +1,27 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
 
 name: auto-brief
+services:
+  autobrief-bat-agent:
+    host: azure.ai.agent
+    project: hosted_agent
+    language: python
+    kind: hosted
+    name: autobrief-bat-agent
+    description: AutoBrief Browser Automation Hosted Agent using DeepInfra and Foundry Toolbox BAT
+    codeConfiguration:
+      runtime: python_3_13
+      entryPoint: main.py
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      PYTHONNOUSERSITE: "1"
+      TOOLBOX_ENDPOINT: ${TOOLBOX_AUTOBRIEF_BROWSER_MCP_ENDPOINT}
+      KEY_VAULT_URI: https://kv-autobrief-sk84.vault.azure.net/
+      DEEPINFRA_BASE_URL: https://api.deepinfra.com/v1/openai
+      DEEPINFRA_MODEL: meta-llama/Llama-3.3-70B-Instruct-Turbo
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1Gi
